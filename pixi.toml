@@ -1,0 +1,41 @@
+[workspace]
+channels = ['conda-forge', 'robostack-lyrical']
+name = "perception-perf"
+platforms = ['linux-64', 'win-64']
+version = "0.1.0"
+
+[dependencies]
+python = "3.12.*"
+pip = "*"
+numpy = "*"
+ros-lyrical-cv-bridge = "*"
+ros-lyrical-image-transport = "*"
+ros-lyrical-message-filters = "*"
+ros-lyrical-sensor-msgs = "*"
+ros-lyrical-geometry-msgs = "*"
+ros-lyrical-rosbag2 = "*"
+ros-lyrical-rviz2 = "*"            # optional
+benchmark = "*"
+compilers = "*"
+cmake = "*"
+make = "*"
+pkg-config = "*"
+
+cuda-version = "12.8.*"
+cuda-nvcc = "*"
+cuda-cudart-dev = "*"
+cuda-nvrtc-dev = "*"
+cuda-nvtx-dev = "*"
+libcufft-dev = "*"
+gxx = "14.*"                    # newest GCC that CUDA 12.8 accepts
+gcc = "14.*"
+
+[tasks]
+clean = "rm -rf build devel"
+configure = "cmake -S . -B build -DCATKIN_ENABLE_TESTING=OFF -DCMAKE_BUILD_TYPE=Release -DCATKIN_DEVEL_PREFIX=$PIXI_PROJECT_ROOT/devel"
+build = { cmd = "cmake --build build", depends-on = ["configure"] }
+bench-backproject = """
+./build/bench_backproject --benchmark_repetitions=10 \
+  --benchmark_out=results/backproject.json --benchmark_out_format=json && \
+python tools/record.py results/backproject.json
+"""

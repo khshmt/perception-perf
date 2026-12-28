@@ -1,0 +1,8 @@
+.vscode/
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+# Ignore build and devel directories
+build/
+devel/
+
