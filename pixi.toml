@@ -32,11 +32,11 @@ gxx = "14.*"                    # newest GCC that CUDA 12.8 accepts
 gcc = "14.*"
 
 [tasks]
-clean = "rm -rf build devel"
+clean = "rm -rf build"
 configure = "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release"
 build = { cmd = "cmake --build build", depends-on = ["configure"] }
 bench-backproject = """
 ./build/bench_backproject --benchmark_repetitions=10 \
-  --benchmark_out=results/backproject.json --benchmark_out_format=json && \
-python tools/record.py results/backproject.json
+  --benchmark_out=build/bench_backproject.json --benchmark_out_format=json && \
+python tools/record.py build/bench_backproject.json
 """
