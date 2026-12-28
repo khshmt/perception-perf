@@ -18,7 +18,8 @@ ros-lyrical-rviz2 = "*"            # optional
 benchmark = "*"
 compilers = "*"
 cmake = "*"
-make = "*"
+ninja = "*"
+psutil = "*"
 pkg-config = "*"
 git = "*"
 
@@ -28,15 +29,22 @@ cuda-cudart-dev = "*"
 cuda-nvrtc-dev = "*"
 cuda-nvtx-dev = "*"
 libcufft-dev = "*"
+
+[target.linux-64.dependencies]
 gxx = "14.*"                    # newest GCC that CUDA 12.8 accepts
 gcc = "14.*"
 
+[target.win-64.dependencies]
+
+
+
 [tasks]
 clean = "rm -rf build"
-configure = "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release"
+configure = "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release"
 build = { cmd = "cmake --build build", depends-on = ["configure"] }
-bench-backproject = """
-./build/bench_backproject --benchmark_repetitions=10 \
-  --benchmark_out=build/bench_backproject.json --benchmark_out_format=json && \
-python tools/record.py build/bench_backproject.json
-"""
+
+[target.linux-64.tasks]
+bench-backproject = { cmd = "python tools/pin.py -- ./build/bench_backproject --benchmark_repetitions=10 --benchmark_out=build/bench_backproject.json --benchmark_out_format=json && python tools/record.py build/bench_backproject.json", env = { BENCH_CPU = "2" } }
+
+[target.win-64.tasks]
+bench-backproject = { cmd = "python tools/pin.py -- build/bench_backproject.exe --benchmark_repetitions=10 --benchmark_out=build/bench_backproject.json --benchmark_out_format=json && python tools/record.py build/bench_backproject.json", env = { BENCH_CPU = "2" } }
