@@ -34,9 +34,6 @@ libcufft-dev = "*"
 gxx = "14.*"                    # newest GCC that CUDA 12.8 accepts
 gcc = "14.*"
 
-[target.win-64.dependencies]
-
-
 
 [tasks]
 clean = "rm -rf build"
