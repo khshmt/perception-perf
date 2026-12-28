@@ -10,7 +10,7 @@ env = {
     "timestamp": datetime.datetime.now().isoformat(timespec="seconds"),
     "git_commit": sh("git rev-parse --short HEAD"),
     "git_dirty": sh("git status --porcelain | wc -l"),
-    "cpu": platform.processor() or sh("lscpu | grep 'Model name' | cut -d: -f2"),
+    "cpu": sh("lscpu | grep 'Model name' | cut -d: -f2"),
     "os": platform.platform(),
     "gpu": sh("nvidia-smi --query-gpu=name,driver_version --format=csv,noheader"),
     "gpu_clock_temp": sh("nvidia-smi --query-gpu=clocks.sm,temperature.gpu --format=csv,noheader"),

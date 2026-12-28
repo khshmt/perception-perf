@@ -1,4 +1,3 @@
-// benchmarks/bench_backproject.cpp
 #include <benchmark/benchmark.h>
 #include <vector>
 

@@ -32,7 +32,7 @@ gcc = "14.*"
 
 [tasks]
 clean = "rm -rf build devel"
-configure = "cmake -S . -B build -DCATKIN_ENABLE_TESTING=OFF -DCMAKE_BUILD_TYPE=Release -DCATKIN_DEVEL_PREFIX=$PIXI_PROJECT_ROOT/devel"
+configure = "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release"
 build = { cmd = "cmake --build build", depends-on = ["configure"] }
 bench-backproject = """
 ./build/bench_backproject --benchmark_repetitions=10 \
