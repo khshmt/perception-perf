@@ -20,6 +20,7 @@ compilers = "*"
 cmake = "*"
 make = "*"
 pkg-config = "*"
+git = "*"
 
 cuda-version = "12.8.*"
 cuda-nvcc = "*"
